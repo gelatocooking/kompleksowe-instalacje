@@ -1,69 +1,69 @@
-import Image from "next/image";
+﻿import Image from "next/image";
+import { NewBuildSection } from "@/components/new-build-section";
+import { ArrowIcon, BlueprintIcon, BoilerIcon, ExperienceIcon, HeatPumpIcon, HouseIcon, LocationPinIcon, PhoneIcon, PlumbingIcon, RadiatorIcon, UnderfloorHeatingIcon } from "@/components/icons";
+import { ServiceCard } from "@/components/service-card";
+import { SiteHeader } from "@/components/site-header";
+import { WhyThermoArtSection } from "@/components/why-thermoart-section";
+import { ServiceAreaSection } from "@/components/service-area-section";
+import { RealizationsSection } from "@/components/realizations-section";
+import { ReviewsSection } from "@/components/reviews-section";
+import { FaqSection } from "@/components/faq-section";
+import { ContactSection } from "@/components/contact-section";
+import { SiteFooter } from "@/components/site-footer";
+import { SectionHeading } from "@/components/section-heading";
+import { ButtonLink } from "@/components/button-link";
+
+const services = [
+  { number: "01", icon: <PlumbingIcon />, title: "Kompleksowe instalacje hydrauliczne", description: "Wykonujemy instalacje wodno-kanalizacyjne i grzewcze w nowych domach. Przygotowujemy projekt, dobieramy materiały i realizujemy kompletne wyposażenie łazienek, kuchni oraz kotłowni.", action: "Zobacz instalacje hydrauliczne", image: "/hero-underfloor-heating.jpg", featured: true },
+  { number: "02", icon: <UnderfloorHeatingIcon />, title: "Ogrzewanie podłogowe", description: "Projektujemy i wykonujemy ogrzewanie podłogowe dopasowane do układu pomieszczeń i źródła ciepła, zapewniając równomierny komfort cieplny i niskie zużycie energii.", image: "/services/underfloor-generated.jpg", action: "Zobacz ogrzewanie podłogowe" },
+  { number: "03", icon: <BoilerIcon />, title: "Kotłownie gazowe", description: "Wykonujemy nowoczesne kotłownie gazowe w nowych i modernizowanych domach. Pomagamy dobrać odpowiedni kocioł oraz elementy instalacji CO i ciepłej wody użytkowej.", image: "/services/gas-boiler.jpg", action: "Zobacz kotłownie gazowe" },
+  { number: "04", icon: <HeatPumpIcon />, title: "Montaż pomp ciepła", description: "Dobieramy i montujemy pompy ciepła do domów jednorodzinnych, uwzględniając zapotrzebowanie budynku, sposób przygotowania ciepłej wody i współpracę z ogrzewaniem.", image: "/services/heat-pump.jpg", action: "Zobacz montaż pomp ciepła" },
+  { number: "05", icon: <RadiatorIcon />, title: "Instalacje centralnego ogrzewania", description: "Wykonujemy nowe instalacje CO i modernizujemy istniejące systemy, aby zapewnić efektywne, niezawodne i energooszczędne ogrzewanie całego domu.", action: "Zobacz instalacje CO", image: "/services/central-heating.jpg" },
+];
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+  return <>
+    <SiteHeader />
+    <main>
+      <section className="hero" id="start">
+        <div className="hero-main">
+          <div className="hero-copy">
+            <span className="hero-location"><LocationPinIcon /> Płońsk, Ciechanów i okolice</span>
+            <h1>Instalacje hydrauliczne i grzewcze w nowych domach</h1>
+            <p className="hero-description">Budujesz dom? Wykonamy kompleksową instalację wodno-kanalizacyjną, ogrzewanie podłogowe oraz kotłownię z kotłem gazowym lub pompą ciepła.</p>
+            <p className="hero-description hero-description-secondary">Od pierwszej konsultacji po montaż i odbiór instalacji. Przygotujemy wycenę dopasowaną do projektu Twojego domu.</p>
+            <div className="hero-actions"><ButtonLink variant="light" href="mailto:kontakt@kompleksowe-instalacje.pl" icon={<ArrowIcon />}>Zapytaj o wycenę</ButtonLink><ButtonLink variant="phone" className="button--on-blue" href="tel:+48572186526" icon={<PhoneIcon />} iconPosition="start">Zadzwoń: 572 186 526</ButtonLink></div>
+            <p className="hero-note"><BlueprintIcon /> Masz projekt instalacji? Prześlij go razem z zapytaniem.</p>
+          </div>
+          <div className="hero-visual"><Image src="/hero-underfloor-heating.jpg" alt="Ogrzewanie podłogowe wykonane w nowym domu" fill priority sizes="(max-width: 850px) 100vw, 51vw" className="hero-image" /></div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+        <div className="hero-benefits"><div className="container benefits-grid"><div className="benefit-item"><HouseIcon className="benefit-icon" /><strong>Kompleksowe instalacje<br />w nowych domach</strong></div><div className="benefit-item"><ExperienceIcon className="benefit-icon" /><strong>15 lat<br />doświadczenia</strong></div><div className="benefit-item"><BlueprintIcon className="benefit-icon" /><strong>Wycena na<br />podstawie projektu</strong></div><div className="benefit-item"><LocationPinIcon className="benefit-icon" /><strong>Płońsk, Ciechanów<br />i okolice</strong></div></div></div>
+      </section>
+
+      <section className="services-section" id="uslugi"><div className="container"><SectionHeading className="services-intro" align="center" size="feature" label="Nasze usługi" icon={<HouseIcon />} title={<>Instalacje hydrauliczne i grzewcze<br />dopasowane do Twojego domu</>} description="Realizujemy instalacje w nowych domach jednorodzinnych oraz modernizujemy istniejące systemy. Dobieramy rozwiązania do potrzeb budynku, przygotowujemy projekt, dostarczamy materiały i wykonujemy kompletny montaż, aby zapewnić komfort, bezpieczeństwo i efektywność energetyczną przez lata." /><div className="service-grid">{services.map((service) => <ServiceCard key={service.number} {...service} />)}</div><ButtonLink className="offer-cta" href="mailto:kontakt@kompleksowe-instalacje.pl" icon={<ArrowIcon />}>Zapytaj o wycenę instalacji</ButtonLink></div></section>
+
+      <NewBuildSection />
+      <ServiceAreaSection />
+
+      <WhyThermoArtSection />
+
+
+
+
+      <RealizationsSection />
+      <ReviewsSection />
+      <FaqSection />
+      <ContactSection />
+    </main>
+    <SiteFooter services={services} />
+    <a className="floating-phone" href="tel:+48572186526" aria-label="Zadzwoń: +48 572 186 526"><PhoneIcon /><span>+48 572 186 526</span></a>
+  </>;
 }
+
+
+
+
+
+
+
+
